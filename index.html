@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#132b35" />
+    <title>Animal World — Aventura das Palavras</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-icon">🐾</span><div><strong>ANIMAL WORLD</strong><small>AVENTURA DAS PALAVRAS</small></div></div>
+        <div class="top-actions">
+          <button id="soundBtn" class="icon-btn" aria-label="Ativar ou desativar som">🔊</button>
+          <button id="helpBtn" class="icon-btn" aria-label="Como jogar">?</button>
+        </div>
+      </header>
+      <main>
+        <section class="hud">
+          <div class="hud-item"><span class="hud-label">MUNDO</span><strong id="worldName">FLORESTA</strong></div>
+          <div class="hud-item level-box"><span class="hud-label">FASE</span><strong><span id="levelNow">1</span><small>/ 20</small></strong></div>
+          <div class="hud-item word-box"><span class="hud-label">DESCUBRA O ANIMAL</span><div id="wordSlots" class="word-slots"></div></div>
+          <div class="hud-item"><span class="hud-label">VIDAS</span><strong id="lives">❤️❤️❤️</strong></div>
+          <div class="hud-item"><span class="hud-label">MOEDAS</span><strong>🪙 <span id="coins">0</span></strong></div>
+        </section>
+        <section class="game-shell">
+          <div class="canvas-wrap">
+            <canvas id="game" width="960" height="540" aria-label="Jogo de plataforma Animal World"></canvas>
+            <div id="toast" class="toast" aria-live="polite"></div>
+            <div id="startScreen" class="overlay">
+              <div class="overlay-card">
+                <div class="mascot">🦊</div>
+                <p class="eyebrow">BEM-VINDO(A) À AVENTURA</p>
+                <h1>ANIMAL<br><span>WORLD</span></h1>
+                <p class="intro">Explore os mundos, pule os obstáculos e colete as letras na ordem certa para descobrir os animais em inglês!</p>
+                <button id="startBtn" class="primary-btn">COMEÇAR A JOGAR <span>▶</span></button>
+                <small>Use ← → ou A/D para andar · Espaço ou ↑ para pular</small>
+              </div>
+            </div>
+            <div id="pauseScreen" class="overlay hidden">
+              <div class="overlay-card compact"><div class="mascot">⏸️</div><h2>JOGO PAUSADO</h2><p>Respire e prepare-se para continuar!</p><button id="resumeBtn" class="primary-btn">CONTINUAR</button></div>
+            </div>
+            <div id="helpScreen" class="overlay hidden">
+              <div class="overlay-card compact help-card"><button id="closeHelp" class="close-btn">✕</button><h2>COMO JOGAR</h2><p>🕹️ <b>Andar:</b> setas ← → ou teclas A e D.</p><p>⬆️ <b>Pular:</b> Espaço, W ou seta ↑.</p><p>🔤 <b>Forme a palavra:</b> encoste nas letras na ordem indicada. Letras erradas não contam.</p><p>🚪 <b>Saída:</b> depois de completar a palavra, pegue a chave e entre na porta.</p><p>❤️ <b>Cuidado:</b> evite os bichinhos que patrulham o caminho!</p><button id="gotItBtn" class="primary-btn">ENTENDI!</button></div>
+            </div>
+            <div id="completeScreen" class="overlay hidden">
+              <div class="overlay-card compact"><div class="mascot">🏆</div><p class="eyebrow">MISSÃO CUMPRIDA!</p><h2 id="completeTitle">CAT!</h2><p id="completeText">Você descobriu o animal!</p><button id="nextBtn" class="primary-btn">PRÓXIMA FASE <span>➜</span></button></div>
+            </div>
+            <div id="winScreen" class="overlay hidden">
+              <div class="overlay-card compact"><div class="mascot">🌟</div><p class="eyebrow">VOCÊ É UM CAMPEÃO!</p><h2>AVENTURA COMPLETA!</h2><p>Você explorou os quatro mundos e descobriu 20 animais em inglês!</p><button id="againBtn" class="primary-btn">JOGAR NOVAMENTE</button></div>
+            </div>
+            <div id="gameOverScreen" class="overlay hidden">
+              <div class="overlay-card compact"><div class="mascot">🐣</div><h2>OPS! TENTE DE NOVO</h2><p>Não tem problema errar. Vamos tentar mais uma vez?</p><button id="retryBtn" class="primary-btn">RECOMEÇAR FASE</button></div>
+            </div>
+          </div>
+          <div class="game-footer">
+            <div class="objective"><span class="objective-icon">🎯</span><span id="objectiveText">Colete as letras para formar CAT.</span></div>
+            <div class="progress-track"><div id="progressFill"></div></div>
+            <button id="pauseBtn" class="pause-btn">Ⅱ PAUSAR</button>
+          </div>
+        </section>
+        <section class="mobile-controls" aria-label="Controles para celular">
+          <div class="move-controls"><button data-key="left">◀</button><button data-key="right">▶</button></div>
+          <button data-key="jump" class="jump-control">PULAR ⤒</button>
+        </section>
+        <footer class="page-foot">APRENDA INGLÊS BRINCANDO <span>✦</span> 20 FASES • 4 MUNDOS</footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
